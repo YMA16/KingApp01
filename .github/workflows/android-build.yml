@@ -15,6 +15,16 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Extract Median source archive if present
+        run: |
+          if [ -f android_source.tar.gz ]; then
+            tar -xzf android_source.tar.gz
+            if [ -d android ]; then
+              cp -a android/. .
+              rm -rf android
+            fi
+          fi
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
